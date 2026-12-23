@@ -83,11 +83,14 @@ export function Contact() {
           {socials.map((s, i) => (
             <li key={s.id} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
               <a className={`social social--${s.id}`} href={s.href} target="_blank" rel="noreferrer">
-                <span className="social__icon"><SocialLogo name={s.id} size={22} mono /></span>
+                <span className="social__icon"><SocialLogo name={s.id} size={52} /></span>
                 <span className="social__name">{s.name}</span>
                 <span className="social__handle">{s.handle}</span>
                 <span className="social__note">{s.note}</span>
-                <svg className="social__arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <span className="social__cta">
+                  {s.id === 'whatsapp' ? 'Écrire' : s.id === 'snapchat' ? 'Ajouter' : 'Suivre'}
+                  <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </span>
               </a>
             </li>
           ))}

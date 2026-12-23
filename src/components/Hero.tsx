@@ -18,15 +18,17 @@ export function Hero() {
 
         <figure className="hero__frame">
           <img
+            className="hero__photo"
             src="/images/jxtotaku_DOCAXk-DNbq_01.jpg"
             alt="Portrait de Lee Thi Hong, voile chocolat et haut fleuri, dans la lumière du soir"
             fetchPriority="high"
           />
           <div className="hero__shade" aria-hidden="true" />
-          <h1 className="hero__name">
-            <span>Lee</span> <span>Thi</span> <span className="hero__hong">Hong<sup>紅</sup></span>
-          </h1>
         </figure>
+
+        <h1 className="hero__name">
+          <span>Lee</span> <span>Thi</span> <span className="hero__hong">Hong<sup>紅</sup></span>
+        </h1>
 
         <div className="hero__after">
           <p className="hero__lead">
@@ -87,8 +89,8 @@ function StatCard({ s, i, run }: { s: (typeof stats)[number]; i: number; run: bo
   return (
     <li className={`stat stat--${s.kind}${run ? ' stat--run' : ''}${done ? ' stat--done' : ''}`} style={{ ['--k' as string]: k, ['--d' as string]: `${i * 120}ms` }}>
       <div className="stat__top">
-        <span className="stat__icon"><SocialLogo name={s.platform} size={18} mono /></span>
-        <span className="stat__live"><i />En direct</span>
+        <span className={`stat__icon stat__icon--${s.platform}`}><SocialLogo name={s.platform} size={18} mono /></span>
+        <span className="stat__platform">{s.platform === 'tiktok' ? 'TikTok' : 'Instagram'}</span>
       </div>
       <span className="stat__value" aria-hidden="true">
         {fmt(s.value * k, s.decimals)}
@@ -140,3 +142,4 @@ export function Statement() {
     </section>
   )
 }
+

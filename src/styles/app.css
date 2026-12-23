@@ -255,11 +255,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stat--likes { background: var(--red); color: #fff; }
 .stat__top { display: flex; justify-content: space-between; align-items: center; }
 .stat__icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--bg); color: var(--ink); }
-.stat--likes .stat__icon { background: rgba(255, 255, 255, 0.16); color: #fff; }
-.stat__live { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
-.stat--likes .stat__live { color: rgba(255, 255, 255, 0.75); }
-.stat__live i { width: 7px; height: 7px; border-radius: 50%; background: #2ec27e; box-shadow: 0 0 0 0 rgba(46, 194, 126, 0.6); animation: live 1.8s ease-out infinite; }
-@keyframes live { to { box-shadow: 0 0 0 8px rgba(46, 194, 126, 0); } }
+.stat__icon--tiktok { background: #000; color: #fff; box-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55; }
+.stat__icon--instagram { background: linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5); color: #fff; }
+.stat__platform { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.stat--likes .stat__platform { color: rgba(255, 255, 255, 0.8); }
 .stat__value {
   position: relative; margin-top: 18px;
   font-family: var(--display); font-weight: 700;
@@ -475,18 +474,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .socials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .social {
   position: relative; display: flex; flex-direction: column; gap: 2px; height: 100%;
-  padding: 24px; border-radius: 22px; background: var(--bg);
-  transition: transform 0.12s ease-out, background-color 0.35s var(--ease), color 0.35s var(--ease);
+  padding: 24px; border-radius: 24px; background: #fff; color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px -30px rgba(21, 17, 15, 0.35);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
-.social:active { transform: scale(0.97); }
-.social:hover { background: var(--ink); color: #fff; }
-.social__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--ink); margin-bottom: 28px; }
-.social__name { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
-.social__handle { font-size: 0.9375rem; color: var(--muted); transition: color 0.35s; }
-.social__note { margin-top: 14px; font-size: 0.8125rem; color: var(--muted); transition: color 0.35s; }
-.social:hover .social__handle, .social:hover .social__note { color: rgba(255, 255, 255, 0.65); }
-.social__arrow { position: absolute; top: 24px; right: 24px; opacity: 0.4; transition: transform 0.4s var(--ease), opacity 0.3s; }
-.social:hover .social__arrow { opacity: 1; transform: translate(3px, -3px); }
+.social--tiktok { --brand: #fe2c55; }
+.social--instagram { --brand: #d62976; }
+.social--snapchat { --brand: #e6c800; }
+.social--whatsapp { --brand: #25d366; }
+.social:hover { transform: translateY(-6px); box-shadow: 0 0 0 1.5px var(--brand), 0 28px 50px -28px var(--brand); }
+.social:active { transform: translateY(-2px) scale(0.98); }
+.social__icon { display: block; margin-bottom: 24px; transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.social:hover .social__icon { transform: rotate(-6deg) scale(1.06); }
+.social__icon .social-logo svg { border-radius: 14px; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.45); }
+.social__name { font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.025em; }
+.social__handle { font-size: 0.9375rem; color: var(--muted); }
+.social__note { margin-top: 10px; font-size: 0.8125rem; color: var(--muted); }
+.social__cta {
+  margin-top: 22px; align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 16px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: 0.8125rem; font-weight: 600;
+  transition: background-color 0.3s;
+}
+.social:hover .social__cta { background: var(--brand); }
+.social--snapchat:hover .social__cta { color: #000; }
+
 .social-logo { display: block; }
 
 /* ───────── Pied de page ───────── */
@@ -535,12 +548,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .seg button { flex: 1; padding: 0 8px; }
   .lb__nav { display: none; }
   .socials { grid-template-columns: 1fr; }
-  .social { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 18px; }
+  .social { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 16px 18px; }
   .social__icon { margin: 0; }
+  .social__icon .social-logo svg { width: 44px; height: 44px; }
   .social__name { flex: 1; }
-  .social__handle { width: 100%; padding-left: 58px; margin-top: -18px; }
+  .social__handle { width: 100%; padding-left: 58px; margin-top: -20px; }
   .social__note { display: none; }
-  .social__arrow { top: 50%; translate: 0 -50%; right: 20px; }
+  .social__cta { position: absolute; right: 16px; top: 50%; translate: 0 -50%; margin: 0; height: 32px; padding: 0 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -565,3 +579,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .pillar--vibes .pillar__media video { object-position: 38% 50%; }
+
+/* ───────── Ouverture sur PC : photo entière en portrait sur fond uni ───────── */
+@media (min-width: 1025px) and (min-aspect-ratio: 1/1) {
+  .hero__frame .hero__photo {
+    position: relative; object-fit: contain; object-position: 50% 50%;
+    transform: none;
+  }
+  .hero__frame { background: #1b1514; --side: calc(50vw - 23.25vh); }
+  .hero__shade { background: linear-gradient(90deg, rgba(10, 8, 8, 0.55) 0%, rgba(10, 8, 8, 0) 45%), linear-gradient(180deg, rgba(10, 8, 8, 0) 55%, rgba(10, 8, 8, 0.6) 100%); }
+  .hero__name { font-size: clamp(4.5rem, 9.5vw, 11rem); right: auto; }
+  .hero__name span { display: block; }
+  .hero__hong { display: inline-block !important; }
+}
