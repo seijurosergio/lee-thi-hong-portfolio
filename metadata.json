@@ -1,0 +1,6 @@
+{
+  "name": "Lee Thi Hong · Créatrice de contenu",
+  "description": "Portfolio de Lee Thi Hong, créatrice de contenu au Sénégal : vlog, glow, ootd et vibes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
