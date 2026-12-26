@@ -10,12 +10,6 @@ export function Hero() {
   return (
     <section ref={ref} className="hero" id="accueil" aria-label="Lee Thi Hong">
       <div className="hero__stage">
-        <p className="hero__kicker">
-          <span>{identity.role}</span>
-          <span className="dot" aria-hidden="true" />
-          <span>{identity.location}</span>
-        </p>
-
         <figure className="hero__frame">
           <img
             className="hero__photo"
@@ -29,12 +23,13 @@ export function Hero() {
         <h1 className="hero__name">
           <span>Lee</span> <span>Thi</span> <span className="hero__hong">Hong<sup>紅</sup></span>
         </h1>
+        <p className="hero__role">{identity.role}, {identity.location}</p>
 
         <div className="hero__after">
           <p className="hero__lead">
             Mode, glow et vlogs depuis le Sénégal.
             <br />
-            <em>Une douceur qui ose le rouge.</em>
+            <span className="hero__accent">Une douceur qui ose le rouge.</span>
           </p>
           <div className="hero__ctas">
             <a className="btn btn--primary" href="#galerie">Voir son univers</a>
@@ -87,7 +82,7 @@ function StatCard({ s, i, run }: { s: (typeof stats)[number]; i: number; run: bo
   const k = useCountUp(s.value, run, i * 180)
   const done = k >= 1
   return (
-    <li className={`stat stat--${s.kind}${run ? ' stat--run' : ''}${done ? ' stat--done' : ''}`} style={{ ['--k' as string]: k, ['--d' as string]: `${i * 120}ms` }}>
+    <li className={`stat stat--${s.kind}${done ? ' stat--done' : ''}`} style={{ ['--k' as string]: k }}>
       <div className="stat__top">
         <span className={`stat__icon stat__icon--${s.platform}`}><SocialLogo name={s.platform} size={18} mono /></span>
         <span className="stat__platform">{s.platform === 'tiktok' ? 'TikTok' : 'Instagram'}</span>
@@ -109,7 +104,6 @@ export function Stats() {
   return (
     <section ref={ref} className="stats section" aria-label="Communauté">
       <div className="wrap">
-        <p className="eyebrow" data-reveal>Une communauté qui grandit</p>
         <ul className="stats__list">
           {stats.map((s, i) => <StatCard key={s.label} s={s} i={i} run={seen} />)}
         </ul>
@@ -129,7 +123,6 @@ export function Statement() {
     <section ref={ref} className="statement" id="apropos" aria-label="À propos">
       <div className="statement__stage">
         <div className="wrap">
-          <p className="eyebrow">À propos</p>
           <p className="statement__text" style={{ ['--n' as string]: words.length }}>
             {words.map((w, i) => (
               <span key={i} style={{ ['--i' as string]: i }}>

@@ -45,26 +45,6 @@ export function useScrollProgress<T extends HTMLElement>(ref: RefObject<T | null
   }, [ref, mode])
 }
 
-/* Ajoute la classe is-in aux éléments [data-reveal] quand ils entrent à l'écran (une seule fois). */
-export function useReveal() {
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in')
-            io.unobserve(e.target)
-          }
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-}
-
 export function useInView<T extends HTMLElement>(threshold = 0.4) {
   const ref = useRef<T>(null)
   const [seen, setSeen] = useState(false)

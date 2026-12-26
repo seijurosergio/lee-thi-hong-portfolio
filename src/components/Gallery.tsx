@@ -129,9 +129,8 @@ export function Gallery() {
   return (
     <section className="gallery section" id="galerie" aria-labelledby="galerie-titre">
       <div className="wrap">
-        <header className="gallery__head" data-reveal>
+        <header className="gallery__head">
           <div>
-            <p className="eyebrow">Galerie</p>
             <h2 id="galerie-titre" className="h2">
               Ses images.
               <br />

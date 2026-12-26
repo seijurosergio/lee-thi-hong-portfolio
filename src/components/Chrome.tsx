@@ -68,20 +68,20 @@ export function Contact() {
   return (
     <section className="contact section" id="contact" aria-labelledby="contact-titre">
       <div className="wrap">
-        <header className="head head--center" data-reveal>
-          <p className="eyebrow">Collaborations · Presse · Marques</p>
+        <header className="head head--center">
           <h2 id="contact-titre" className="contact__title">
             Créons quelque chose
             <br />
-            <em>de beau.</em>
+            <span className="contact__accent">de beau.</span>
           </h2>
+          <p className="contact__for">Collaborations, presse, marques</p>
           <a className="btn btn--primary btn--lg" href={socials.find((s) => s.id === 'whatsapp')?.href} target="_blank" rel="noreferrer">
             Écrire à Lee
           </a>
         </header>
         <ul className="socials">
-          {socials.map((s, i) => (
-            <li key={s.id} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
+          {socials.map((s) => (
+            <li key={s.id}>
               <a className={`social social--${s.id}`} href={s.href} target="_blank" rel="noreferrer">
                 <span className="social__icon"><SocialLogo name={s.id} size={52} /></span>
                 <span className="social__name">{s.name}</span>

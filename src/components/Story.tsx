@@ -6,18 +6,16 @@ export function NameStory() {
   return (
     <section className="name section" id="nom" aria-labelledby="nom-titre">
       <div className="wrap">
-        <header className="head" data-reveal>
-          <p className="eyebrow">Le nom</p>
+        <header className="head">
           <h2 id="nom-titre" className="h2">
             Trois syllabes.
             <br />
             <span className="muted">Une histoire.</span>
           </h2>
         </header>
-        <ol className="name__grid">
-          {nameStory.map((n, i) => (
-            <li key={n.word} className={`name__card${n.glyph ? ' name__card--red' : ''}`} data-reveal style={{ transitionDelay: `${i * 110}ms` }}>
-              <span className="name__index">0{i + 1}</span>
+        <ul className="name__grid">
+          {nameStory.map((n) => (
+            <li key={n.word} className={`name__card${n.glyph ? ' name__card--red' : ''}`}>
               <span className="name__word">
                 {n.word}
                 {n.glyph ? <span className="name__glyph" lang="zh">{n.glyph}</span> : null}
@@ -26,8 +24,8 @@ export function NameStory() {
               <p>{n.text}</p>
             </li>
           ))}
-        </ol>
-        <p className="name__note" data-reveal>
+        </ul>
+        <p className="name__note">
           Née un <strong>{identity.birthday}</strong>, Journée mondiale de l’eau.
         </p>
       </div>
@@ -55,8 +53,7 @@ export function Pillars() {
   return (
     <section className="pillars section" id="contenus" aria-labelledby="contenus-titre">
       <div className="wrap">
-        <header className="head" data-reveal>
-          <p className="eyebrow">Ce qu’elle crée</p>
+        <header className="head">
           <h2 id="contenus-titre" className="h2">
             Quatre mots.
             <br />
@@ -64,8 +61,8 @@ export function Pillars() {
           </h2>
         </header>
         <div className="pillars__grid">
-          {pillars.map((p, i) => (
-            <article key={p.id} className={`pillar pillar--${p.id}`} data-reveal style={{ transitionDelay: `${(i % 2) * 110}ms` }}>
+          {pillars.map((p) => (
+            <article key={p.id} className={`pillar pillar--${p.id}`}>
               <div className="pillar__media">
                 {p.video ? <PillarVideo src={p.media} /> : <img src={p.media} alt="" loading="lazy" />}
               </div>
@@ -87,28 +84,27 @@ export function Cosplay() {
     <section className="cosplay section" id="cosplay" aria-labelledby="cosplay-titre">
       <div className="wrap cosplay__grid">
         <div className="cosplay__text">
-          <p className="eyebrow eyebrow--light" data-reveal>Anime &amp; cosplay</p>
-          <h2 id="cosplay-titre" className="h2" data-reveal>
+          <h2 id="cosplay-titre" className="h2">
             L’autre moitié
             <br />
             <span className="cosplay__accent">de son monde.</span>
           </h2>
-          <p className="cosplay__lead" data-reveal>
+          <p className="cosplay__lead">
             Mangas, anime, cosplay. Son premier personnage incarné : <strong>{cosplay.done}</strong>. Son anime de cœur du moment : <strong>{cosplay.anime}</strong>.
           </p>
-          <div className="cosplay__muse" data-reveal>
+          <div className="cosplay__muse">
             <span className="cosplay__label">Sa muse</span>
             <p className="cosplay__muse-name">{cosplay.inspiration}</p>
             <p className="cosplay__muse-from">{cosplay.inspirationFrom} · {cosplay.inspirationWhy}</p>
           </div>
-          <div data-reveal>
+          <div>
             <span className="cosplay__label">Les personnages où elle se reconnaît</span>
             <ul className="chips chips--dark">
               {cosplay.characters.map((c) => <li key={c}>{c}</li>)}
             </ul>
           </div>
         </div>
-        <div className="cosplay__visual" data-reveal>
+        <div className="cosplay__visual">
           <img className="cosplay__img cosplay__img--back" src={cosplay.images[1]} alt="" loading="lazy" />
           <img className="cosplay__img cosplay__img--front" src={cosplay.images[0]} alt={`Illustration de ${cosplay.inspiration}, ${cosplay.inspirationFrom}`} loading="lazy" />
           <span className="cosplay__caption">Référence : {cosplay.inspiration}</span>
@@ -122,8 +118,7 @@ export function Interests() {
   const loop = [...interests, ...interests]
   return (
     <section className="interests" aria-labelledby="interets-titre">
-      <div className="wrap head head--center" data-reveal>
-        <p className="eyebrow">Ce qui la fait vibrer</p>
+      <div className="wrap head head--center">
         <h2 id="interets-titre" className="h2">
           Et en fond sonore,
           <br />
